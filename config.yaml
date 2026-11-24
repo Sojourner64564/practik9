@@ -1,0 +1,24 @@
+data:
+  n_users: 10
+  n_items: 20
+  density: 0.6
+  seed: 42
+  data_dir: /tmp/recsys
+  quarantine_dir: /tmp/quarantine
+
+models:
+  svd:
+    n_factors: 4
+  als:
+    n_factors: 4
+    iterations: 15
+    reg: 0.1
+    alpha: 10.0
+  content:
+    min_rating_weight: 0.0
+
+evaluation:
+  ks: [3, 5, 10]
+  test_frac: 0.25
+  relevant_threshold: 4.0
+  seed: 42
