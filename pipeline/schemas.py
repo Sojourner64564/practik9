@@ -6,6 +6,8 @@ import pandas as pd
 import pandera as pa
 from pandera import Check, Column, DataFrameSchema
 
+from pipeline.observability import EmptyResultError
+
 RATINGS_SCHEMA = DataFrameSchema(
     {
         "user_id": Column(int, Check.ge(0)),
@@ -20,12 +22,12 @@ RATINGS_SCHEMA = DataFrameSchema(
 def validate_and_quarantine(df: pd.DataFrame, quarantine_dir="/tmp/quarantine"):
     """Возвращает чистый датафрейм.
 
-    * пустой вход                      -> ValueError (пайплайн падает)
+    * пустой вход                      -> EmptyResultError (пайплайн падает)
     * неверный тип колонки/нет колонки -> SchemaErrors (пайплайн падает)
     * значения вне диапазона и т.п.    -> строки в карантин, остальное продолжает путь
     """
     if df.empty:
-        raise ValueError("Пустой датафрейм: нечего обрабатывать")
+        raise EmptyResultError("Пустой датафрейм: нечего обрабатывать")
 
     try:
         RATINGS_SCHEMA.validate(df, lazy=True)
@@ -45,5 +47,5 @@ def validate_and_quarantine(df: pd.DataFrame, quarantine_dir="/tmp/quarantine"):
 
     clean = df.drop(index=bad_idx)
     if clean.empty:
-        raise ValueError("После карантина не осталось валидных строк")
+        raise EmptyResultError("После карантина не осталось валидных строк")
     return clean

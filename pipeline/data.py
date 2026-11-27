@@ -46,6 +46,7 @@ def inject_fault(ratings: pd.DataFrame, mode: str) -> pd.DataFrame:
     bad_range  - рейтинги вне диапазона 1..5 (уйдут в карантин, пайплайн продолжится)
     bad_types  - строки вместо чисел в rating (задача валидации упадёт)
     empty      - пустой датафрейм (пайплайн должен упасть)
+    missing_column - нет колонки rating (ошибка схемы)
     """
     mode = (mode or "none").lower()
     if mode == "none":
@@ -58,6 +59,8 @@ def inject_fault(ratings: pd.DataFrame, mode: str) -> pd.DataFrame:
         df.loc[df.index[:2], "rating"] = ["five", "great"]
     elif mode == "empty":
         df = df.iloc[0:0]
+    elif mode == "missing_column":
+        df = df.drop(columns=["rating"])
     else:
         raise ValueError(f"Неизвестный режим сбоя: {mode}")
     return df

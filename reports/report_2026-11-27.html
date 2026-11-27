@@ -1,0 +1,34 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<title>Отчёт recsys 2026-11-27</title><style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:2rem auto;max-width:980px;color:#1f2933;padding:0 1rem}
+h1{margin-bottom:.2rem} h2{margin-top:2rem;border-bottom:1px solid #d9dee3;padding-bottom:.3rem}
+.sub{color:#6b7785} .banner{padding:.8rem 1rem;border-radius:8px;font-weight:600;margin:1rem 0}
+.ok{background:#e3f6e8;color:#14632b} .bad{background:#fde7e7;color:#a31515} .warn{background:#fff4d6;color:#7a5200}
+table{border-collapse:collapse;width:100%;margin:.5rem 0} th,td{padding:.45rem .6rem;border-bottom:1px solid #e5e9ee;text-align:left}
+th{background:#f4f6f8} td.n{text-align:right;font-variant-numeric:tabular-nums}
+.bar{background:#dbe7fb;height:10px;border-radius:5px;min-width:2px} .best{font-weight:700;background:#e3f6e8}
+.pill{padding:.1rem .5rem;border-radius:10px;font-size:.85em} .pill.success{background:#e3f6e8;color:#14632b}
+.pill.failed{background:#fde7e7;color:#a31515} .pill.none{background:#eceff3;color:#6b7785}
+code{background:#f4f6f8;padding:.1rem .3rem;border-radius:4px}
+</style></head><body>
+<h1>Отчёт по пайплайну recsys_daily_pipeline</h1>
+<div class="sub">Дата запуска: <b>2026-11-27</b> · сформирован 2026-11-27 07:48:14 UTC</div>
+<div class="banner ok">Прогон выполнен успешно</div>
+<h2>Задачи: rows_in / rows_out / длительность</h2>
+<table><tr><th>задача</th><th>статус</th><th>rows_in</th><th>rows_out</th><th>длительность</th><th></th></tr><tr><td>collect_data</td><td><span class='pill success'>success</span></td><td class='n'>—</td><td class='n'>119</td><td class='n'>0.01 с</td><td><div class='bar' style='width:30%'></div></td></tr><tr><td>validate_and_quarantine</td><td><span class='pill success'>success</span></td><td class='n'>119</td><td class='n'>116</td><td class='n'>0.03 с</td><td><div class='bar' style='width:76%'></div></td></tr><tr><td>enrich_data</td><td><span class='pill success'>success</span></td><td class='n'>116</td><td class='n'>116</td><td class='n'>0.04 с</td><td><div class='bar' style='width:100%'></div></td></tr><tr><td>train_models</td><td><span class='pill success'>success</span></td><td class='n'>116</td><td class='n'>27</td><td class='n'>0.04 с</td><td><div class='bar' style='width:85%'></div></td></tr><tr><td>load_to_db</td><td><span class='pill success'>success</span></td><td class='n'>27</td><td class='n'>27</td><td class='n'>0.01 с</td><td><div class='bar' style='width:30%'></div></td></tr></table>
+<h2>Качество данных</h2><table><tr><td>Строк в карантине</td><td class='n'>3</td></tr><tr><td>Не найдено фильмов в каталоге (обогащение)</td><td class='n'>0</td></tr><tr><td>Строк в таблице model_metrics (всего)</td><td class='n'>27</td></tr></table>
+<h2>Метрики моделей</h2><table><tr><th>модель</th><th>precision@3</th><th>precision@5</th><th>precision@10</th></tr><tr><td><b>svd</b></td><td class='n'>0.1667</td><td class='n'>0.1000</td><td class='n best'>0.1000</td></tr><tr><td><b>als</b></td><td class='n'>0.0000</td><td class='n'>0.0000</td><td class='n'>0.0500</td></tr><tr><td><b>content</b></td><td class='n best'>0.3333</td><td class='n best'>0.2000</td><td class='n best'>0.1000</td></tr></table><table><tr><th>модель</th><th>recall@3</th><th>recall@5</th><th>recall@10</th></tr><tr><td><b>svd</b></td><td class='n'>0.5000</td><td class='n'>0.5000</td><td class='n best'>1.0000</td></tr><tr><td><b>als</b></td><td class='n'>0.0000</td><td class='n'>0.0000</td><td class='n'>0.5000</td></tr><tr><td><b>content</b></td><td class='n best'>1.0000</td><td class='n best'>1.0000</td><td class='n best'>1.0000</td></tr></table><table><tr><th>модель</th><th>ndcg@3</th><th>ndcg@5</th><th>ndcg@10</th></tr><tr><td><b>svd</b></td><td class='n'>0.2500</td><td class='n'>0.2500</td><td class='n'>0.4281</td></tr><tr><td><b>als</b></td><td class='n'>0.0000</td><td class='n'>0.0000</td><td class='n'>0.1445</td></tr><tr><td><b>content</b></td><td class='n best'>1.0000</td><td class='n best'>1.0000</td><td class='n best'>1.0000</td></tr></table>
+<h2>Алерты</h2><table><tr><th>время</th><th>уровень</th><th>тип</th><th>задача</th><th>сообщение</th></tr><tr><td>2026-11-27T06:18:26+00:00</td><td>WARNING</td><td>high_quarantine_rate</td><td>validate_and_quarantine</td><td>В карантине 3 из 119 строк (2.5%), порог 2.0%</td></tr><tr><td>2026-11-27T07:02:09+00:00</td><td>ERROR</td><td>task_failed</td><td>validate_and_quarantine</td><td>SchemaErrors: {
+    &quot;SCHEMA&quot;: {
+        &quot;COLUMN_NOT_IN_DATAFRAME&quot;: [
+            {
+                &quot;schema&quot;: null,
+                &quot;column&quot;: null,
+                &quot;check&quot;: &quot;column_in_dataframe&quot;,
+                &quot;error&quot;: &quot;column &#x27;rating&#x27; not in dataframe. Columns in dataframe: [&#x27;user_id&#x27;, &#x27;item_id&#x27;, &#x27;timestamp&#x27;]&quot;
+            }
+        ]
+    }
+}</td></tr><tr><td>2026-11-27T07:12:34+00:00</td><td>ERROR</td><td>task_failed</td><td>load_to_db</td><td>OperationalError: could not translate host name &quot;wrong-host&quot; to address: Name or service not known
+</td></tr><tr><td>2026-11-27T07:23:47+00:00</td><td>ERROR</td><td>task_failed</td><td>train_models</td><td>AirflowTaskTimeout: Timeout, PID: 280</td></tr><tr><td>2026-11-27T07:43:47+00:00</td><td>ERROR</td><td>empty_result</td><td>validate_and_quarantine</td><td>EmptyResultError: Пустой датафрейм: нечего обрабатывать</td></tr><tr><td>2026-11-27T07:48:05+00:00</td><td>WARNING</td><td>high_quarantine_rate</td><td>validate_and_quarantine</td><td>В карантине 3 из 119 строк (2.5%), порог 2.0%</td></tr></table>
+<p><a href="index.html">Все отчёты</a></p></body></html>

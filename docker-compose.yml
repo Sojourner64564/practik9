@@ -4,18 +4,26 @@ x-airflow-common: &airflow-common
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
     AIRFLOW__CORE__LOAD_EXAMPLES: "false"
     AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres/airflow
+    AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_SECRET_KEY:-recsys-practice9-secret}
     PYTHONPATH: /opt/airflow
     POSTGRES_USER: ${POSTGRES_USER}
     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     METRICS_DB_HOST: ${METRICS_DB_HOST:-postgres}
     FAULT: ${FAULT:-none}
     EXECUTION_TIMEOUT_SEC: ${EXECUTION_TIMEOUT_SEC:-600}
+    RETRY_DELAY_SEC: ${RETRY_DELAY_SEC:-30}
+    REPORTS_DIR: /opt/airflow/reports
+    ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+    TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+    TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
   volumes:
     - ./dags:/opt/airflow/dags
     - ./pipeline:/opt/airflow/pipeline
     - ./tests:/opt/airflow/tests
     - ./recsys.py:/opt/airflow/recsys.py
     - ./config.yaml:/opt/airflow/config.yaml
+    - ./reports:/opt/airflow/reports
+    - airflow-logs:/opt/airflow/logs
   depends_on:
     postgres:
       condition: service_healthy
@@ -59,3 +67,4 @@ services:
 
 volumes:
   pgdata:
+  airflow-logs:

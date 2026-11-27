@@ -22,3 +22,10 @@ evaluation:
   test_frac: 0.25
   relevant_threshold: 4.0
   seed: 42
+
+reports:
+  dir: reports            # переопределяется переменной REPORTS_DIR (в Docker)
+
+alerts:
+  min_rows: 1             # меньше строк на выходе этапа = «пустой результат» -> алерт и падение
+  max_quarantine_share: 0.02   # доля строк в карантине выше порога -> предупреждение (WARNING)
